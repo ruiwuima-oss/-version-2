@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>語氣詞演技挑戰賽</title>
+    <style>
+        :root { --primary: #6c5ce7; --bg: #f9f9fb; }
+        body { font-family: 'PingFang TC', 'Microsoft JhengHei', sans-serif; background: var(--bg); display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .container { background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 90%; max-width: 450px; }
+        .header { text-align: center; margin-bottom: 1.5rem; }
+        .scene-box { background: #fff4e6; border: 2px dashed #ff922b; padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; line-height: 1.5; font-size: 0.95rem; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #333; }
+        select { width: 100%; padding: 0.8rem; border-radius: 10px; border: 2px solid #eee; font-size: 1rem; outline: none; transition: 0.3s; }
+        select:focus { border-color: var(--primary); }
+        button { width: 100%; padding: 1rem; background: var(--primary); color: white; border: none; border-radius: 10px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 1rem; transition: transform 0.1s; }
+        button:active { transform: scale(0.98); }
+        #feedback-area { margin-top: 1.5rem; padding: 1rem; border-radius: 12px; display: none; animation: fadeIn 0.5s; }
+        .score-s { background: #ebfbee; border: 1px solid #40c057; color: #2b8a3e; }
+        .score-f { background: #fff5f5; border: 1px solid #fa5252; color: #c92a2a; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>🎭 語氣詞演技挑戰</h2>
+        <p>選擇你的編碼，攻略這個場景！</p>
+    </div>
+
+    <div class="scene-box">
+        <strong>場景：【下班前的生存戰】</strong><br>
+        老闆：「這份報告明天八點前要給我，你有問題嗎？」
+    </div>
+
+    <div class="form-group">
+        <label>1. 選擇標籤 (Tag)</label>
+        <select id="tag">
+            <option value="A">【A. 卑微社畜】內心在哭但要硬撐</option>
+            <option value="B">【B. 準備離職】老子不幹了，沒在怕</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>2. 選擇台詞 (Line)</label>
+        <select id="line">
+            <option value="1">沒問題，我今晚會趕出來</option>
+            <option value="2">這時間有點緊，可能沒辦法</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>3. 選擇靈魂語氣詞 (Word)</label>
+        <select id="word">
+            <option value="啊">啊</option>
+            <option value="呀">呀</option>
+            <option value="吧">吧</option>
+            <option value="喔">喔</option>
+            <option value="啦">啦</option>
+            <option value="哦">哦</option>
+        </select>
+    </div>
+
+    <button onclick="judge()">提交編碼 🎬</button>
+
+    <div id="feedback-area">
+        <strong id="final-line"></strong><hr>
+        <div id="status-text"></div>
+        <p id="npc-reply"></p>
+    </div>
+</div>
+
+<script>
+function judge() {
+    const tag = document.getElementById('tag').value;
+    const line = document.getElementById('line').value;
+    const word = document.getElementById('word').value;
+    const feedback = document.getElementById('feedback-area');
+    const finalLine = document.getElementById('final-line');
+    const statusText = document.getElementById('status-text');
+    const npcReply = document.getElementById('npc-reply');
+
+    const fullLine = `「${line === '1' ? '沒問題，我今晚會趕出來' : '這時間有點緊，可能沒辦法'}${word}。」`;
+    finalLine.innerText = fullLine;
+    feedback.style.display = 'block';
+
+    // 邏輯判定邏輯
+    // A標籤配「吧、喔、哦」比較像社畜；配「啦、啊」可能太隨便
+    // B標籤配「啦、啊」比較嗆；配「喔」帶有嘲諷感
+
+    if (tag === 'A') {
+        if (['吧', '喔', '哦'].includes(word)) {
+            statusText.innerHTML = "<strong>🏆 判定：【完美通關】</strong>";
+            feedback.className = "score-s";
+            npcReply.innerText = "老闆：『很好，辛苦你了，明天買咖啡給你。』";
+        } else {
+            statusText.innerHTML = "<strong>❌ 判定：【人設崩壞】</strong>";
+            feedback.className = "score-f";
+            npcReply.innerText = "老闆：『你這語氣是什麼意思？不想做可以直說。』";
+        }
+    } else if (tag === 'B') {
+        if (['啦', '啊', '呀'].includes(word)) {
+            statusText.innerHTML = "<strong>🏆 判定：【真理大師】</strong>";
+            feedback.className = "score-s";
+            npcReply.innerText = "老闆：『（愣住）...好吧，那確實太趕了，明天中午再給。』";
+        } else {
+            statusText.innerHTML = "<strong>❌ 判定：【氣勢不足】</strong>";
+            feedback.className = "score-f";
+            npcReply.innerText = "老闆：『既然沒辦法，那你還不趕快想辦法解決？』";
+        }
+    }
+}
+</script>
+
+</body>
+</html>
